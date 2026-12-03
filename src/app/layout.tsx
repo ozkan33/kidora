@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/ui/Nav";
 import Footer from "@/components/ui/Footer";
+import WhatsAppFab from "@/components/ui/WhatsAppButton";
 import { SITE_URL, ogBase, organizationJsonLd } from "@/lib/seo";
 
 const fredoka = Fredoka({
@@ -93,6 +94,8 @@ export default function RootLayout({
             <Nav />
             <main id="main">{children}</main>
             <Footer />
+            {/* On every page: most visitors arrive from Instagram on a phone. */}
+            <WhatsAppFab />
             {/* Local-business + WebSite structured data (Erdemli, Mersin) */}
             <script
               type="application/ld+json"

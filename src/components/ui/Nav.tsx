@@ -5,10 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import KidoraLogo from "./KidoraLogo";
 import NavRunner from "./NavRunner";
+import { GREETING, WhatsAppGlyph } from "./WhatsAppButton";
+import { whatsappUrl } from "@/lib/seo";
 
 const LINKS = [
   { href: "/#journey", label: "Gelişim Yolculuğu" },
   { href: "/services", label: "Hizmetler" },
+  { href: "/etkinlikler", label: "Etkinlikler" },
   { href: "/about", label: "Hakkımızda" },
   { href: "/sss", label: "SSS" },
 ];
@@ -21,6 +24,7 @@ export default function Nav() {
   const navRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const journeyRef = useRef<HTMLAnchorElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -68,9 +72,14 @@ export default function Nav() {
           <KidoraLogo />
         </Link>
 
-        <NavRunner navRef={navRef} fromRef={logoRef} toRef={journeyRef} />
+        <NavRunner
+          navRef={navRef}
+          fromRef={logoRef}
+          toRef={journeyRef}
+          mobileToRef={menuRef}
+        />
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 whitespace-nowrap md:flex lg:gap-8">
           {LINKS.map((l, i) => {
             const active = pathname === l.href;
             return (
@@ -98,6 +107,7 @@ export default function Nav() {
         </div>
 
         <button
+          ref={menuRef}
           className="-m-2.5 p-2.5 md:hidden"
           aria-label="Menüyü aç/kapat"
           aria-expanded={open}
@@ -138,6 +148,19 @@ export default function Nav() {
             >
               Randevu al
             </Link>
+            {whatsappUrl() && (
+              <a
+                href={whatsappUrl(GREETING)}
+                target="_blank"
+                rel="noopener"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold text-teal ring-2 ring-inset ring-teal/30"
+              >
+                <WhatsAppGlyph className="h-5 w-5" />
+                WhatsApp&apos;tan yazın
+                <span className="sr-only"> (yeni sekmede açılır)</span>
+              </a>
+            )}
           </div>
         </div>
       )}

@@ -6,17 +6,20 @@ const RUN_W = 28;
 
 /**
  * A tiny child that scampers across the nav — from the Kidora logo to the
- * "Gelişim Yolculuğu" link — then fades out. Repeats on a gentle loop.
- * Desktop only; respects prefers-reduced-motion.
+ * "Gelişim Yolculuğu" link (or the menu button on phones, where that link is
+ * hidden) — then fades out. Repeats on a gentle loop.
+ * Respects prefers-reduced-motion.
  */
 export default function NavRunner({
   navRef,
   fromRef,
   toRef,
+  mobileToRef,
 }: {
   navRef: RefObject<HTMLElement | null>;
   fromRef: RefObject<HTMLElement | null>;
   toRef: RefObject<HTMLElement | null>;
+  mobileToRef: RefObject<HTMLElement | null>;
 }) {
   const runnerRef = useRef<HTMLDivElement>(null);
 
@@ -25,16 +28,17 @@ export default function NavRunner({
     const nav = navRef.current;
     const from = fromRef.current;
     const to = toRef.current;
-    if (!runner || !nav || !from || !to) return;
+    const mobileTo = mobileToRef.current;
+    if (!runner || !nav || !from || !to || !mobileTo) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let anim: Animation | null = null;
 
     const run = () => {
-      if (!window.matchMedia("(min-width: 768px)").matches) return;
       const navRect = nav.getBoundingClientRect();
-      const toRect = to.getBoundingClientRect();
-      if (toRect.width === 0) return; // target hidden (mobile)
+      let toRect = to.getBoundingClientRect();
+      if (toRect.width === 0) toRect = mobileTo.getBoundingClientRect(); // phone: links collapsed into menu button
+      if (toRect.width === 0) return;
       const startX = from.getBoundingClientRect().right - navRect.left + 4;
       const endX = toRect.left - navRect.left - RUN_W - 4;
       if (endX <= startX) return;
@@ -47,7 +51,12 @@ export default function NavRunner({
           { transform: `translateX(${endX}px)`, opacity: 1, offset: 0.9 },
           { transform: `translateX(${endX}px)`, opacity: 0 },
         ],
-        { duration: 2600, easing: "linear", fill: "forwards" },
+        {
+          // Same pace as desktop, but no slower-than-walking crawl on short phone runs
+          duration: Math.min(2600, Math.max(1200, (endX - startX) * 5)),
+          easing: "linear",
+          fill: "forwards",
+        },
       );
     };
 
@@ -58,13 +67,13 @@ export default function NavRunner({
       clearInterval(interval);
       anim?.cancel();
     };
-  }, [navRef, fromRef, toRef]);
+  }, [navRef, fromRef, toRef, mobileToRef]);
 
   return (
     <div
       ref={runnerRef}
       aria-hidden
-      className="pointer-events-none absolute left-0 top-1/2 z-10 -mt-3.5 hidden text-teal opacity-0 md:block"
+      className="pointer-events-none absolute left-0 top-1/2 z-10 -mt-3.5 text-teal opacity-0"
       style={{ transform: "translateX(0px)" }}
     >
       <svg

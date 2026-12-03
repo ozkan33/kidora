@@ -21,14 +21,14 @@ const SERVICES = [
   {
     emoji: "🍼",
     title: "Bebek bakımı (0–12 ay)",
-    body: "Sıcak ve duyarlı birebir bakım. Güvenli bağlanmayı ve erken iletişimi geliştiren duyusal oyunlar, yüzüstü pozisyon ve sakin rutinler.",
-    points: ["Güvenli bağlanma", "Duyusal & motor oyun", "Beslenme & uyku desteği"],
+    body: "Sıcak ve duyarlı birebir bakım. Güvenli bağlanmayı ve erken iletişimi geliştiren duyusal oyunlar, karın üstü oyunlar ve sakin rutinler.",
+    points: ["Güvenli bağlanma", "Duyusal ve motor oyun", "Beslenme ve uyku desteği"],
   },
   {
     emoji: "🧩",
     title: "Çocuk programları (1–3 yaş)",
     body: "Kaba ve ince motor becerileri, dili ve sosyal özgüveni neşeli bir ortamda geliştiren, uzman rehberliğinde oyun temelli seanslar.",
-    points: ["Dil & konuşma", "Motor koordinasyon", "Sosyal oyun"],
+    points: ["Dil ve konuşma", "Motor koordinasyon", "Sosyal oyun"],
   },
   {
     emoji: "📋",
@@ -61,13 +61,13 @@ const WORKSHOPS = [
     emoji: "🤖",
     title: "Robotik kodlama",
     body: "Yaşa uygun yapı taşları ve basit robotik setlerle problem çözme, sıralama ve neden-sonuç ilişkisini keşfeden eğitici oyunlar.",
-    points: ["Eğitici oyun", "Problem çözme", "Zekâ & bellek"],
+    points: ["Eğitici oyun", "Problem çözme", "Zekâ ve bellek"],
   },
   {
     emoji: "🗣️",
     title: "İngilizce oyun grubu",
     body: "Şarkılar, tekerlemeler ve oyunlarla İngilizceyle erken ve doğal bir tanışma — ezber yok, keyifli tekrar var.",
-    points: ["Şarkı & oyun", "Erken dil", "Küçük grup"],
+    points: ["Şarkı ve oyun", "Erken dil", "Küçük grup"],
   },
   {
     emoji: "🎪",
@@ -89,8 +89,8 @@ export default function ServicesPage() {
             0–3 yaşın her aşamasına bakım
           </h1>
           <p className="mt-3 text-lg text-muted">
-            Her program çocuğunuzun bugün bulunduğu noktaya uyum sağlar — ve onu
-            sıradaki adıma şefkatle hazırlar.
+            Her programı çocuğunuzun bugünkü gelişimine göre uyarlıyor, onu bir
+            sonraki adıma sevgiyle hazırlıyoruz.
           </p>
         </div>
 

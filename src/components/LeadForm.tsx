@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "sending" | "ok" | "error";
 type FieldErrors = Partial<Record<"name" | "phone" | "email", string>>;
 
-export default function LeadForm() {
+/** `event`: set when arriving from an event's "Formla başvur" link. */
+export default function LeadForm({ event }: { event?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -76,11 +78,12 @@ export default function LeadForm() {
           tabIndex={-1}
           className="mt-3 font-display text-xl font-semibold text-ink outline-none"
         >
-          Teşekkürler — talebinizi aldık!
+          {event ? "Teşekkürler — başvurunuzu aldık!" : "Teşekkürler — talebinizi aldık!"}
         </h3>
         <p className="mt-2 text-muted">
-          Ziyaret saatinizi birlikte planlamak için en kısa sürede sizi
-          arayacağız. Miniğinizle tanışmak için sabırsızlanıyoruz!
+          {event
+            ? "Yerinizi teyit etmek için en kısa sürede sizi arayacağız. Etkinlikte görüşmek üzere!"
+            : "Ziyaret saatinizi birlikte planlamak için en kısa sürede sizi arayacağız. Miniğinizle tanışmak için sabırsızlanıyoruz!"}
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -103,6 +106,14 @@ export default function LeadForm() {
         aria-hidden="true"
         className="hidden"
       />
+      {event && (
+        <>
+          <input type="hidden" name="event" value={event} />
+          <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink ring-1 ring-ink/5">
+            <span className="font-bold">Etkinlik:</span> {event}
+          </p>
+        </>
+      )}
       <div className="grid gap-4 @md:grid-cols-2 @md:grid-rows-[auto_auto] @md:gap-y-2">
         <Field
           label="Adınız"
@@ -135,22 +146,32 @@ export default function LeadForm() {
         placeholder="ornek@eposta.com"
         error={fieldErrors.email}
       />
-      <div className="grid gap-4 @md:grid-cols-2 @md:grid-rows-[auto_auto] @md:gap-y-2">
+      {/* Events have their own date, so no preferred-time field for them. */}
+      {event ? (
         <Field
           label="Çocuğun yaşı"
           name="childAge"
           optional
           placeholder="örn. 8 aylık"
-          className="@md:row-span-2 @md:grid-rows-subgrid"
         />
-        <Field
-          label="Tercih edilen gün / saat"
-          name="preferred"
-          optional
-          placeholder="örn. Cmt sabahı"
-          className="@md:row-span-2 @md:grid-rows-subgrid"
-        />
-      </div>
+      ) : (
+        <div className="grid gap-4 @md:grid-cols-2 @md:grid-rows-[auto_auto] @md:gap-y-2">
+          <Field
+            label="Çocuğun yaşı"
+            name="childAge"
+            optional
+            placeholder="örn. 8 aylık"
+            className="@md:row-span-2 @md:grid-rows-subgrid"
+          />
+          <Field
+            label="Tercih edilen gün / saat"
+            name="preferred"
+            optional
+            placeholder="örn. Cmt sabahı"
+            className="@md:row-span-2 @md:grid-rows-subgrid"
+          />
+        </div>
+      )}
       <label className="grid gap-2">
         <span className="text-sm font-bold text-ink">
           Bilmemiz gereken bir şey var mı?{" "}
@@ -160,8 +181,13 @@ export default function LeadForm() {
           name="message"
           rows={3}
           placeholder="Miniğinizden biraz bahsedin…"
+          aria-describedby="message-hint"
           className="w-full rounded-2xl border-2 border-ink/10 bg-cream px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted focus-visible:border-coral focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
         />
+        {/* KVKK: keep special-category (health) data out of the form. */}
+        <span id="message-hint" className="text-xs text-muted">
+          Lütfen sağlık bilgisi paylaşmayın; bu konuları görüşmede konuşabiliriz.
+        </span>
       </label>
 
       {status === "error" && (
@@ -169,6 +195,14 @@ export default function LeadForm() {
           {error}
         </p>
       )}
+
+      <p className="text-xs text-muted">
+        Kişisel verileriniz{" "}
+        <Link href="/kvkk" className="font-semibold text-coral underline-offset-2 hover:underline">
+          KVKK Aydınlatma Metni
+        </Link>{" "}
+        kapsamında, yalnızca başvurunuza dönüş yapmak için işlenir.
+      </p>
 
       <button
         type="submit"
@@ -182,7 +216,7 @@ export default function LeadForm() {
             className="h-4 w-4 animate-spin rounded-full border-2 border-cream/40 border-t-cream"
           />
         )}
-        {status === "sending" ? "Gönderiliyor…" : "Randevu talebi gönder"}
+        {status === "sending" ? "Gönderiliyor…" : event ? "Başvur" : "Randevu talebi gönder"}
       </button>
     </form>
   );

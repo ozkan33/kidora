@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GrowthJourney from "@/components/growth-journey/GrowthJourney";
 import AddressLink from "@/components/ui/AddressLink";
-import WhatsAppFab, { WhatsAppInlineButton } from "@/components/ui/WhatsAppButton";
+import { WhatsAppInlineButton } from "@/components/ui/WhatsAppButton";
 import { LOCAL_FAQ, business } from "@/lib/seo";
+import {
+  captionParts,
+  eventEmoji,
+  eventWhen,
+  getRecentPosts,
+  isBookable,
+  isRecent,
+  postDate,
+  postImage,
+} from "@/lib/instagram";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,13 +35,13 @@ const SERVICES = [
   {
     emoji: "📋",
     title: "Gelişim takibi",
-    body: "Çocuğunuzun nasıl geliştiğini ve sırada ne olduğunu her zaman bilmeniz için telaşsız, anlaşılır gelişim değerlendirmeleri.",
+    body: "Çocuğunuzun gelişiminin hangi aşamada olduğunu ve bundan sonra neler beklendiğini her zaman bilmeniz için sakin, anlaşılır değerlendirmeler.",
     accent: "var(--color-sunny)",
   },
   {
     emoji: "👪",
     title: "Ebeveyn danışmanlığı",
-    body: "Uyku, beslenme ve oyun için bugün evde uygulayabileceğiniz, sizi yargılamadan sunulan pratik öneriler.",
+    body: "Uyku, beslenme ve oyun için evde hemen uygulayabileceğiniz pratik öneriler. Yargı yok, destek var.",
     accent: "var(--color-sky)",
   },
 ];
@@ -42,7 +52,12 @@ const STATS = [
   { value: "%100", label: "oyun temelli ve bilimsel" },
 ];
 
-export default function Home() {
+// Re-render every 15 min so the banner drops events once they pass.
+export const revalidate = 900;
+
+export default async function Home() {
+  // Banner shows the newest open event, not just the newest post.
+  const latestPost = (await getRecentPosts()).find((p) => isBookable(p));
   const { address, geo } = business;
   const cityLine = [address.locality, address.region].filter(Boolean).join(", ");
   const mapSrc = geo
@@ -56,7 +71,16 @@ export default function Home() {
       <link rel="preload" as="image" href="/hero-poster.webp" />
 
       {/* ───────────── Interactive growth journey (landing hero) ───────────── */}
-      <GrowthJourney />
+      <GrowthJourney
+        event={
+          latestPost && {
+            href: `/etkinlikler#${latestPost.id}`,
+            title: captionParts(latestPost).title,
+            emoji: eventEmoji(latestPost),
+            when: eventWhen(latestPost),
+          }
+        }
+      />
 
       {/* ───────────── Services ───────────── */}
       <section id="services" className="bg-cream py-20 sm:py-28">
@@ -69,8 +93,8 @@ export default function Home() {
               Her gelişim basamağına uygun bakım
             </h2>
             <p className="mt-3 text-muted">
-              Yenidoğan sakinliğinden çocukluk hareketliliğine; programlarımız
-              çocuğunuzun tam da bulunduğu noktaya uyum sağlar.
+              İlk aylardan ilk adımlara; programlarımızı çocuğunuzun bugün
+              bulunduğu döneme göre hazırlıyoruz.
             </p>
           </div>
 
@@ -123,6 +147,37 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            {latestPost && (
+              <Link
+                href={`/etkinlikler#${latestPost.id}`}
+                className="group mt-6 flex items-center gap-4 rounded-2xl bg-cream p-3 pr-5 ring-1 ring-ink/5 transition-transform hover:-translate-y-0.5"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- expiring Instagram CDN URLs */}
+                <img
+                  src={postImage(latestPost)}
+                  alt=""
+                  loading="lazy"
+                  className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20"
+                />
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-muted">
+                    {isRecent(latestPost) && (
+                      <span className="rounded-full bg-coral-soft px-2 py-0.5 font-bold text-coral">
+                        Yeni
+                      </span>
+                    )}
+                    Son duyuru · {postDate(latestPost)}
+                  </span>
+                  <span className="mt-0.5 line-clamp-2 font-display font-semibold text-ink">
+                    {captionParts(latestPost).title}
+                  </span>
+                  <span className="text-sm font-bold text-coral group-hover:underline">
+                    Detaylar ve başvuru →
+                  </span>
+                </span>
+              </Link>
+            )}
           </div>
 
           <div className="mt-8">
@@ -145,8 +200,8 @@ export default function Home() {
             </h2>
             <p className="mt-4 max-w-lg text-cream/70">
               Bir çocuğun beyninin %90&apos;ı beş yaşından önce gelişir — ve temel,
-              daha ilk 1.000 günde atılır. Kidora&apos;da her kucaklamayı, her oyunu
-              ve her gelişim basamağını sıcaklık ve uzmanlıkla destekliyoruz.
+              daha ilk 1.000 günde atılır. Kidora&apos;da her oyunu, her kucaklaşmayı
+              ve her yeni adımı sevgiyle ve uzmanlıkla destekliyoruz.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3 reveal">
@@ -173,7 +228,7 @@ export default function Home() {
               Sözümüz
             </span>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-              Kapımız açık — ve işe sözümüzle başladık
+              Kapımız açık, sözümüz hazır
             </h2>
             <p className="mt-3 text-muted">
               Kidora&apos;da ailelerimizi ağırlamaya başladık. Yeni bir merkez
@@ -322,7 +377,6 @@ export default function Home() {
       </section>
 
       {/* Floating WhatsApp chat button (landing page only) */}
-      <WhatsAppFab />
     </>
   );
 }

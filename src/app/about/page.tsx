@@ -54,11 +54,11 @@ export default function AboutPage() {
             <p className="mt-4 text-lg text-muted">
               Kidora basit bir inançla başladı: en erken yıllar en özenli bakımı
               hak eder. Miniklerin — ve ailelerinin — daha ilk günden gelişmesine
-              yardımcı olmak için içten sıcaklığı gelişim uzmanlığıyla birleştiriyoruz.
+              yardımcı olmak için sıcacık bir ortamı uzman bilgisiyle buluşturuyoruz.
             </p>
             <p className="mt-4 text-muted">
-              Yenidoğan bağından bir çocuğun ilk özgüvenli koşusuna kadar, her
-              gelişim basamağını kutlar ve aradaki her adımı destekleriz.
+              İlk kucaklaşmadan ilk cesur adımlara kadar, çocuğunuzun her yeni
+              başarısını sizinle birlikte kutluyor, her adımında yanınızda oluyoruz.
             </p>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-md">
@@ -155,7 +155,7 @@ export default function AboutPage() {
             href="/schedule"
             className="inline-block rounded-full bg-coral px-7 py-3.5 font-bold text-cream transition-transform hover:-translate-y-0.5"
           >
-            Gelin tanışalım →
+            Randevu al
           </Link>
         </div>
       </div>
