@@ -1,7 +1,7 @@
 import { whatsappUrl } from "@/lib/seo";
 
 /** Pre-filled first message, so parents don't start from a blank chat. */
-const GREETING =
+export const GREETING =
   "Merhaba 👋 Kidora'nın programları ve atölyeleri hakkında bilgi alabilir miyim?";
 
 export function WhatsAppGlyph({ className }: { className?: string }) {

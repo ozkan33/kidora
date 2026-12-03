@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WhatsAppInlineButton } from "@/components/ui/WhatsAppButton";
 import { absoluteUrl, ogBase, SITE_FAQ, faqJsonLd } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -61,12 +62,15 @@ export default function FaqPage() {
             Randevu alın ya da bize yazın — ailenize en uygun cevabı birlikte
             bulalım.
           </p>
-          <Link
-            href="/schedule"
-            className="mt-6 inline-block rounded-full bg-coral px-7 py-3.5 font-bold text-cream transition-transform hover:-translate-y-0.5"
-          >
-            Randevu al
-          </Link>
+          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/schedule"
+              className="rounded-full bg-coral px-8 py-4 font-bold text-cream transition-transform hover:-translate-y-0.5"
+            >
+              Randevu al
+            </Link>
+            <WhatsAppInlineButton className="text-cream ring-2 ring-inset ring-cream/70 hover:bg-cream/10" />
+          </div>
         </div>
       </div>
 

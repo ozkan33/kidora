@@ -256,7 +256,7 @@ export const LOCAL_FAQ = [
   },
   {
     q: "Randevu almam gerekiyor mu?",
-    a: "Dilerseniz randevu sayfamızdan size uygun bir saat seçebilir ya da çalışma saatlerimizde randevusuz uğrayabilirsiniz. Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00'dir.",
+    a: "Dilerseniz randevu sayfamızdan ya da WhatsApp'tan (0541 516 33 01) size uygun bir saat ayırtabilir ya da çalışma saatlerimizde randevusuz uğrayabilirsiniz. Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00'dir.",
   },
 ] as const;
 
@@ -282,7 +282,7 @@ export const SITE_FAQ: ReadonlyArray<{
   items: ReadonlyArray<{ q: string; a: string }>;
 }> = [
   {
-    category: "Genel & Konum",
+    category: "Genel ve Konum",
     items: [
       {
         q: "Kidora nedir, ne yapıyorsunuz?",
@@ -332,7 +332,7 @@ export const SITE_FAQ: ReadonlyArray<{
     items: [
       {
         q: "Randevu nasıl alınır?",
-        a: "Çok basit: sitemizin randevu sayfasındaki forma bilgilerinizi ve tercih ettiğiniz zamanı bırakıyorsunuz, ekibimiz ziyaret saatinizi onaylamak için en kısa sürede sizinle iletişime geçiyor. Sorularınız için iletisim@kidoracocuk.com adresinden de bize yazabilirsiniz.",
+        a: "Çok basit: WhatsApp'tan (0541 516 33 01) bize yazabilir ya da sitemizin randevu sayfasındaki forma bilgilerinizi ve tercih ettiğiniz zamanı bırakabilirsiniz; ekibimiz ziyaret saatinizi onaylamak için en kısa sürede sizinle iletişime geçer. Sorularınız için iletisim@kidoracocuk.com adresinden de bize ulaşabilirsiniz.",
       },
       {
         q: "Randevusuz uğrayabilir miyiz?",
@@ -348,7 +348,7 @@ export const SITE_FAQ: ReadonlyArray<{
       },
       {
         q: "Ücretleriniz nedir?",
-        a: "Ücretler seçtiğiniz programa ve atölyeye göre değişiyor. Güncel bilgi için randevu sayfamızdan talep bırakabilir ya da iletisim@kidoracocuk.com adresinden bize ulaşabilirsiniz; ekibimiz size dönüş yaparak tüm detayları paylaşır. İlk tanışma görüşmesinde de programları ve koşulları birlikte konuşuruz.",
+        a: "Ücretler seçtiğiniz programa ve atölyeye göre değişiyor. Güncel bilgi için WhatsApp'tan (0541 516 33 01) yazabilir, randevu sayfamızdan talep bırakabilir ya da iletisim@kidoracocuk.com adresinden bize ulaşabilirsiniz; ekibimiz size dönüş yaparak tüm detayları paylaşır. İlk tanışma görüşmesinde de programları ve koşulları birlikte konuşuruz.",
       },
     ],
   },

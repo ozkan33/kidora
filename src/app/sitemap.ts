@@ -5,9 +5,11 @@ import { absoluteUrl } from "@/lib/seo";
 const ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/services", priority: 0.8 },
+  { path: "/etkinlikler", priority: 0.8 },
   { path: "/about", priority: 0.7 },
   { path: "/schedule", priority: 0.9 },
   { path: "/sss", priority: 0.6 },
+  { path: "/kvkk", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

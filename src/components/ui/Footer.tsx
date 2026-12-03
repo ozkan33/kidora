@@ -61,6 +61,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-cream/80">
             <li><Link href="/#journey" className="hover:text-sky">Gelişim Yolculuğu</Link></li>
             <li><Link href="/services" className="hover:text-sky">Hizmetler</Link></li>
+            <li><Link href="/etkinlikler" className="hover:text-sky">Etkinlikler</Link></li>
             <li><Link href="/about" className="hover:text-sky">Hakkımızda</Link></li>
             <li><Link href="/sss" className="hover:text-sky">Sıkça sorulan sorular</Link></li>
             <li><Link href="/schedule" className="hover:text-sky">Randevu al</Link></li>
@@ -116,8 +117,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="mx-auto max-w-6xl px-5 py-5 text-xs text-cream/70">
-          © {new Date().getFullYear()} Kidora. Tüm hakları saklıdır.
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 text-xs text-cream/70">
+          <span>© {new Date().getFullYear()} Kidora. Tüm hakları saklıdır.</span>
+          <Link href="/kvkk" className="inline-flex min-h-11 items-center hover:text-sky">
+            KVKK Aydınlatma Metni
+          </Link>
         </div>
       </div>
     </footer>

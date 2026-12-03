@@ -69,6 +69,7 @@ export async function POST(request: Request) {
     name,
     email,
     phone,
+    event: field(body.event, 200),
     childAge: field(body.childAge, 200),
     preferred: field(body.preferred, 200),
     message: field(body.message, 2000),
@@ -88,8 +89,11 @@ export async function POST(request: Request) {
         from: `"Kidora Web" <${SMTP_USER}>`,
         to: process.env.LEADS_TO || business.email,
         replyTo: email || undefined,
-        subject: `Yeni randevu talebi — ${name}`,
+        subject: lead.event
+          ? `Etkinlik kaydı: ${lead.event} — ${name}`
+          : `Yeni randevu talebi — ${name}`,
         text: [
+          ...(lead.event ? [`Etkinlik: ${lead.event}`] : []),
           `Ad: ${lead.name}`,
           `Telefon: ${lead.phone || "-"}`,
           `E-posta: ${lead.email || "-"}`,

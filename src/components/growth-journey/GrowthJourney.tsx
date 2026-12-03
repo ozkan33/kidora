@@ -29,20 +29,64 @@ function useReducedMotion() {
   );
 }
 
-function HeroCopy() {
+/** Open event teased at the top of the hero (most visitors land from Instagram on a phone). */
+export type HeroEvent = { href: string; title: string; emoji: string; when?: string };
+
+function EventPill({ event }: { event: HeroEvent }) {
+  return (
+    <Link
+      href={event.href}
+      className="group mx-auto mb-5 flex w-fit max-w-full items-center gap-3 rounded-[1.75rem] bg-cream p-1.5 pr-2 text-left text-ink shadow-lg [text-shadow:none] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink short:mb-0"
+    >
+      <span
+        aria-hidden
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-[1.25rem] bg-coral-soft text-2xl"
+      >
+        {event.emoji}
+      </span>
+      <span className="min-w-0">
+        <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-coral">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-coral" />
+          Şimdi Kidora&apos;da
+        </span>
+        <span className="line-clamp-2 font-display text-sm font-semibold leading-snug sm:text-base squat:line-clamp-1">
+          {event.title}
+        </span>
+        {event.when && (
+          <span className="mt-0.5 block text-xs font-semibold text-muted squat:hidden">
+            {event.when}
+          </span>
+        )}
+      </span>
+      <span
+        aria-hidden
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-coral text-cream transition-transform group-hover:translate-x-0.5"
+      >
+        →
+      </span>
+    </Link>
+  );
+}
+
+function HeroCopy({ event }: { event?: HeroEvent }) {
   return (
     <div className="max-w-2xl hero-rise">
-      <span className="inline-flex items-center gap-2 rounded-full bg-cream/15 px-4 py-1.5 text-sm font-bold text-cream ring-1 ring-cream/25 backdrop-blur-sm">
-        Erken çocukluk gelişimi · 0–3 yaş
-      </span>
+      {/* The event pill takes the chip's slot — two pills above the headline compete. */}
+      {event ? (
+        <EventPill event={event} />
+      ) : (
+        <span className="inline-flex items-center gap-2 rounded-full bg-cream/15 px-4 py-1.5 text-sm font-bold text-cream ring-1 ring-cream/25 backdrop-blur-sm">
+          Erken çocukluk gelişimi · 0–3 yaş
+        </span>
+      )}
       <h1 className="mt-5 font-display text-4xl font-semibold leading-tight text-cream sm:text-6xl short:text-3xl squat:mt-3">
-        Büyümelerini,
+        <span className="text-sky">Her adımında</span>
         <br />
-        <span className="text-sky">her adımda</span> izleyin.
+        yanınızdayız.
       </h1>
-      <p className="mx-auto mt-5 max-w-md text-lg text-cream/85 short:mt-3 short:text-base squat:hidden">
-        İlk günlerden ilk koşulara — çocuğunuzun gelişimini oyun temelli ve
-        uzman bir bakımla destekliyoruz.
+      <p className="mx-auto mt-5 max-w-md text-lg text-cream short:mt-3 short:text-base squat:hidden">
+        İlk gülümsemeden ilk adımlara, çocuğunuzun gelişimini oyunla ve
+        uzman desteğiyle büyütüyoruz.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3 short:mt-5 squat:mt-4">
         <Link
@@ -59,7 +103,7 @@ function HeroCopy() {
         </Link>
       </div>
       <p
-        className="mt-10 animate-pulse text-sm font-semibold uppercase tracking-widest text-cream/70 short:hidden"
+        className="mt-10 animate-pulse text-sm font-semibold uppercase tracking-widest text-cream/90 short:hidden"
         style={{ animationIterationCount: 3 }}
       >
         Aşağı kaydır ↓
@@ -74,7 +118,7 @@ function HeroCopy() {
  * to a <canvas> by scroll progress (Apple-style) — no video seeking, so it's
  * smooth. Pinned (sticky) while scrubbing. Reduced-motion → static poster.
  */
-export default function LandingHero() {
+export default function LandingHero({ event }: { event?: HeroEvent }) {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -203,7 +247,7 @@ export default function LandingHero() {
         />
         <div className="pointer-events-none absolute inset-0 bg-black/35" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 pt-24 text-center sm:pt-28 [text-shadow:0_2px_22px_rgba(0,0,0,0.6)]">
-          <HeroCopy />
+          <HeroCopy event={event} />
         </div>
       </section>
     );
@@ -235,7 +279,7 @@ export default function LandingHero() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(85% 65% at 50% 46%, rgba(8,14,20,0.5) 0%, rgba(8,14,20,0.14) 55%, transparent 80%)",
+              "radial-gradient(90% 75% at 50% 50%, rgba(8,14,20,0.6) 0%, rgba(8,14,20,0.22) 60%, transparent 85%)",
           }}
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent" />
@@ -245,7 +289,7 @@ export default function LandingHero() {
           ref={contentRef}
           className="relative z-10 flex h-full flex-col items-center justify-center px-5 pt-24 text-center sm:pt-28 [text-shadow:0_2px_22px_rgba(0,0,0,0.65)]"
         >
-          <HeroCopy />
+          <HeroCopy event={event} />
         </div>
       </div>
     </section>
