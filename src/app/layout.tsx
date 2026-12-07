@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Baloo_2, Nunito } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -8,8 +8,10 @@ import Footer from "@/components/ui/Footer";
 import WhatsAppFab from "@/components/ui/WhatsAppButton";
 import { SITE_URL, ogBase, organizationJsonLd } from "@/lib/seo";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+// Baloo 2, not Fredoka: Fredoka has no ğ, ş, İ, Ğ, Ş, so Turkish headings
+// fell back to a system font for those letters.
+const baloo = Baloo_2({
+  variable: "--font-baloo",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
 });
@@ -77,7 +79,7 @@ export default function RootLayout({
     <html
       lang="tr"
       data-scroll-behavior="smooth"
-      className={`${fredoka.variable} ${nunito.variable}`}
+      className={`${baloo.variable} ${nunito.variable}`}
     >
       <body className="bg-cream text-ink antialiased">
         {maintenance ? (

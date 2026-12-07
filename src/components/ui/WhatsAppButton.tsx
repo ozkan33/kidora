@@ -66,8 +66,14 @@ export default function WhatsAppFab() {
 }
 
 /** Inline WhatsApp CTA for use inside sections (e.g. next to "Randevu al"). */
-export function WhatsAppInlineButton({ className = "" }: { className?: string }) {
-  const href = whatsappUrl(GREETING);
+export function WhatsAppInlineButton({
+  className = "",
+  message = GREETING,
+}: {
+  className?: string;
+  message?: string;
+}) {
+  const href = whatsappUrl(message);
   if (!href) return null;
 
   return (

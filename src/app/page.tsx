@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import GrowthJourney from "@/components/growth-journey/GrowthJourney";
 import AddressLink from "@/components/ui/AddressLink";
@@ -220,6 +221,44 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ───────────── Partnership: Türkiye Kamu-Sen ───────────── */}
+      <section id="is-birligi" className="bg-sand py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-14">
+          <div className="overflow-hidden rounded-blob reveal">
+            <Image
+              src="/is-birligi/kamu-sen.webp"
+              alt="Kidora ve Türkiye Kamu-Sen temsilcileri, Kidora tabelası önünde iş birliği protokolünü imzalarken"
+              width={1200}
+              height={1000}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <div>
+            <span className="font-display text-sm font-bold uppercase tracking-widest text-teal">
+              İş birliği
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+              Türkiye Kamu-Sen üyelerine özel avantajlar
+            </h2>
+            <p className="mt-3 text-muted">
+              Türkiye Kamu-Sen ile iş birliği protokolümüzü imzaladık. Protokol
+              kapsamında Türkiye Kamu-Sen üyeleri ve birinci derece yakınları,
+              hizmetlerimizden özel avantajlarla yararlanabiliyor.
+            </p>
+            <p className="mt-3 text-muted">
+              Ayrıntıları öğrenmek için bize WhatsApp&apos;tan yazmanız yeterli.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <WhatsAppInlineButton
+                message="Merhaba 👋 Türkiye Kamu-Sen üyesiyim. Üyelere özel avantajlar hakkında bilgi alabilir miyim?"
+                className="text-teal ring-2 ring-inset ring-teal/30 hover:bg-teal-soft"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ───────────── Our promise ───────────── */}
       <section className="bg-cream py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
@@ -228,11 +267,11 @@ export default async function Home() {
               Sözümüz
             </span>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-              Kapımız açık, sözümüz hazır
+              Kapımız da gönlümüz de açık
             </h2>
             <p className="mt-3 text-muted">
               Kidora&apos;da ailelerimizi ağırlamaya başladık. Yeni bir merkez
-              olarak size en başta üç söz veriyoruz.
+              olarak bu yolun başında size üç söz veriyoruz.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3 reveal">
@@ -240,7 +279,7 @@ export default async function Home() {
               {
                 emoji: "🤝",
                 title: "Az çocuk, çok ilgi",
-                body: "Küçük gruplarla ilerliyoruz; her çocuğu yakından tanıyor, her aileyi dinliyoruz. Kalabalığa değil, ilgiye yer var.",
+                body: "Küçük gruplarla çalışıyoruz; her çocuğu yakından tanıyor, her aileyi dinliyoruz. Burada kalabalık değil, ilgi var.",
               },
               {
                 emoji: "🔬",
