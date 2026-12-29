@@ -38,6 +38,16 @@ const FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestam
 // until real post photos are approved for public/etkinlikler/ (KVKK).
 const DUMMY_POSTS: IgPost[] = [
   {
+    // Announced as a story, which expires: no post link, so it links to the profile.
+    id: "ocak-2027",
+    caption:
+      "❄️ Kıştan sevgi dolu bir anıyı çerçevelerimize yerleştiriyoruz.\nPsikolog Özge Tan ile bağlanma, duygu paylaşımı ve birlikte üretme.\n👶 1–6 yaş arası çocuklar ve ebeveynleri\n📅 Ocak ayı boyunca her cumartesi\n⏰ 14.00–17.00",
+    media_type: "IMAGE",
+    media_url: "/etkinlikler/ocak-2027.webp",
+    permalink: "https://www.instagram.com/kidoracocuk/",
+    timestamp: "2026-12-28T09:00:00+0000",
+  },
+  {
     id: "Dgc30eKohgv",
     caption:
       "☃️❄️ Yeni yılın en tatlı heyecanı KIDORA'da! ❤️\nMinik eller, kocaman hayaller ve bolca kahkaha! 🎄✨\nEbeveynlerimizle birlikte kar taneciklerinin neşesini yaşayacağımız, kendi kardan adamlarımızı yapacağımız sıcacık bir atölyeye davetlisiniz! ⛄️\n📅 Aralık ayı boyunca her cumartesi\n⏰ 15.00 – 17.00\n📍 Kidora\n👶 1–3 ve 3–6 yaş grupları\n❤️ Atölyelerimize ilk kez katılacak ailelerimize öncelik tanınır ve katılım ücretsizdir.\nKontenjan ve kayıt detayları için bizimle iletişime geçmeyi unutmayın!\n🎁 Yeni yılın mutluluğunu birlikte üretelim, birlikte paylaşalım!\n#Kidora #KardanAdamAtölyesi #ebeveynçocukatölyesi #yeniyıletkinliği #Erdemli",
@@ -107,7 +117,7 @@ const DUMMY_POSTS: IgPost[] = [
 /**
  * Which posts are bookable events — Instagram can't tell us, so this is
  * curated by hand until the admin portal exists. Keyed by the post's
- * shortcode (the part after /p/ or /reel/ in its link).
+ * shortcode (the part after /p/ or /reel/ in its link), or by id for stories.
  *   title:         shown on the card, WhatsApp text and lead email
  *   emoji:         icon on the home-page pill (posters are unreadable that small)
  *   when:          short date/price line on the home-page pill
@@ -119,6 +129,7 @@ const EVENTS: Record<
   string,
   { title: string; emoji?: string; when?: string; bookableUntil?: string }
 > = {
+  "ocak-2027": { title: "Kış Temalı Ebeveyn-Çocuk Atölyesi", emoji: "❄️", when: "Ocakta her cumartesi 14:00", bookableUntil: "2027-01-30" },
   Dgc30eKohgv: { title: "Yılbaşına Özel Ebeveynli Kardan Adam Atölyesi", emoji: "☃️", when: "Her Cumartesi 15:00 · Ücretsiz", bookableUntil: "2026-12-26" },
   DgQGh8doa8P: { title: "Ücretsiz Demo Atölyeleri", bookableUntil: "2026-11-30" },
   Df2LdaNsNQu: { title: "Anne-Çocuk Drama Atölyesi", bookableUntil: "2026-11-28" },
@@ -127,7 +138,7 @@ const EVENTS: Record<
 };
 
 const eventFor = (p: IgPost) =>
-  EVENTS[p.permalink.match(/\/(?:p|reel|tv)\/([^/?#]+)/)?.[1] ?? ""];
+  EVENTS[p.permalink.match(/\/(?:p|reel|tv)\/([^/?#]+)/)?.[1] ?? p.id];
 
 /** Icon for the home-page pill. */
 export const eventEmoji = (p: IgPost) => eventFor(p)?.emoji ?? "🎨";

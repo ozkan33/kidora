@@ -352,7 +352,7 @@ export const SITE_FAQ: ReadonlyArray<{
       },
       {
         q: "Kurum anlaşmanız var mı?",
-        a: "Evet. Türkiye Kamu-Sen ile iş birliği protokolü imzaladık; Türkiye Kamu-Sen üyeleri ve birinci derece yakınları hizmetlerimizden özel avantajlarla yararlanabiliyor. Ayrıntılar için WhatsApp'tan (0541 516 33 01) yazabilirsiniz.",
+        a: "Evet. Türkiye Kamu-Sen ve Batı Zirve ile iş birliği protokolü imzaladık. Türkiye Kamu-Sen üyeleri ve birinci derece yakınları ile Batı Zirve ailesi, hizmetlerimizden özel avantajlarla yararlanabiliyor. Ayrıntılar için WhatsApp'tan (0541 516 33 01) yazabilirsiniz.",
       },
     ],
   },

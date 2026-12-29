@@ -47,6 +47,42 @@ const SERVICES = [
   },
 ];
 
+// Partnerships and visits, from Instagram. `message` pre-fills the WhatsApp button.
+const NEWS: {
+  image: string;
+  alt: string;
+  label: string;
+  title: string;
+  body: string;
+  message?: string;
+}[] = [
+  {
+    image: "/is-birligi/bati-zirve.webp",
+    alt: "Kidora ve Batı Zirve temsilcileri, imzalanan protokolü birlikte tutarken",
+    label: "İş birliği",
+    title: "Batı Zirve ailesine özel avantajlar",
+    body: "Batı Zirve ile iş birliği protokolümüzü imzaladık. Batı Zirve ailesi, hizmetlerimizden özel avantajlarla yararlanabiliyor.",
+    message:
+      "Merhaba 👋 Batı Zirve ailesindenim. Bize özel avantajlar hakkında bilgi alabilir miyim?",
+  },
+  {
+    image: "/is-birligi/kamu-sen.webp",
+    alt: "Kidora ve Türkiye Kamu-Sen temsilcileri, Kidora tabelası önünde iş birliği protokolünü imzalarken",
+    label: "İş birliği",
+    title: "Türkiye Kamu-Sen üyelerine özel avantajlar",
+    body: "Türkiye Kamu-Sen ile iş birliği protokolümüzü imzaladık. Üyeler ve birinci derece yakınları, hizmetlerimizden özel avantajlarla yararlanabiliyor.",
+    message:
+      "Merhaba 👋 Türkiye Kamu-Sen üyesiyim. Üyelere özel avantajlar hakkında bilgi alabilir miyim?",
+  },
+  {
+    image: "/is-birligi/belediye-ziyareti.webp",
+    alt: "Kidora ekibi, Erdemli Belediye Başkanı Mustafa Kara ile makamında",
+    label: "Ziyaret",
+    title: "Erdemli Belediye Başkanımızı ziyaret ettik",
+    body: "Kidora ekibi olarak Erdemli Belediye Başkanımız Sayın Mustafa Kara'yı ziyaret ettik. Nazik ev sahipliği için kendilerine teşekkür ederiz.",
+  },
+];
+
 const STATS = [
   { value: "0–3", label: "uzmanlaştığımız yaş aralığı" },
   { value: "1.000", label: "bir ömrü şekillendiren gün" },
@@ -221,40 +257,50 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ───────────── Partnership: Türkiye Kamu-Sen ───────────── */}
+      {/* ───────────── Partnerships & visits ───────────── */}
       <section id="is-birligi" className="bg-sand py-20 sm:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-14">
-          <div className="overflow-hidden rounded-blob reveal">
-            <Image
-              src="/is-birligi/kamu-sen.webp"
-              alt="Kidora ve Türkiye Kamu-Sen temsilcileri, Kidora tabelası önünde iş birliği protokolünü imzalarken"
-              width={1200}
-              height={1000}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="h-auto w-full"
-            />
-          </div>
-          <div>
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="max-w-2xl">
             <span className="font-display text-sm font-bold uppercase tracking-widest text-teal">
-              İş birliği
+              Kidora&apos;dan haberler
             </span>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-              Türkiye Kamu-Sen üyelerine özel avantajlar
+              İş birliklerimiz ve ziyaretlerimiz
             </h2>
-            <p className="mt-3 text-muted">
-              Türkiye Kamu-Sen ile iş birliği protokolümüzü imzaladık. Protokol
-              kapsamında Türkiye Kamu-Sen üyeleri ve birinci derece yakınları,
-              hizmetlerimizden özel avantajlarla yararlanabiliyor.
-            </p>
-            <p className="mt-3 text-muted">
-              Ayrıntıları öğrenmek için bize WhatsApp&apos;tan yazmanız yeterli.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <WhatsAppInlineButton
-                message="Merhaba 👋 Türkiye Kamu-Sen üyesiyim. Üyelere özel avantajlar hakkında bilgi alabilir miyim?"
-                className="text-teal ring-2 ring-inset ring-teal/30 hover:bg-teal-soft"
-              />
-            </div>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3 reveal">
+            {NEWS.map((n) => (
+              <article
+                key={n.title}
+                className="flex flex-col overflow-hidden rounded-blob bg-cream"
+              >
+                <Image
+                  src={n.image}
+                  alt={n.alt}
+                  width={1200}
+                  height={1000}
+                  sizes="(min-width: 768px) 360px, 100vw"
+                  className="h-auto w-full"
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-sm font-bold text-coral">{n.label}</p>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-ink">
+                    {n.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {n.body}
+                  </p>
+                  {n.message && (
+                    <div className="mt-auto pt-5">
+                      <WhatsAppInlineButton
+                        message={n.message}
+                        className="w-full text-teal ring-2 ring-inset ring-teal/30 hover:bg-teal-soft"
+                      />
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
